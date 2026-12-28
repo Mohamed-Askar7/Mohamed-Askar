@@ -13,8 +13,8 @@ const projects = [
       <rect x="174" y="36" width="286" height="320" rx="10" fill="#fff5e5"/>
       <text x="202" y="90" fill="#23201b" font-size="27" font-weight="800" letter-spacing="-1.7">ScriptMark</text>
       <path d="M204 124h217m-217 20h151m-151 52h188m-188 20h216m-216 46h119" stroke="#a8a197" stroke-width="6"/>
-      <path d="M205 169h166" stroke="#ffab7a" stroke-width="13"/>
-      <circle cx="425" cy="99" r="38" stroke="#23201b" stroke-width="3"/><path d="m408 100 12 12 24-26" stroke="#23201b" stroke-width="5"/></g>
+      <path class="highlight" pathLength="1" d="M205 169h166" stroke="#ffab7a" stroke-width="13"/>
+      <circle cx="425" cy="99" r="38" stroke="#23201b" stroke-width="3"/><path class="checkmark" pathLength="1" d="m408 100 12 12 24-26" stroke="#23201b" stroke-width="5"/></g>
       <g fill="#171717"><path d="M482 132Q486 202 548 205Q488 209 482 273Q478 210 416 205Q477 201 482 132M543 98Q546 130 576 133Q545 136 543 168Q540 136 509 133Q540 129 543 98"/></g>`
   },
   {
@@ -28,8 +28,10 @@ const projects = [
     color: "#252525",
     art: `<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#ffffff16" stroke-width="2"/></pattern></defs>
     <rect width="640" height="330" fill="url(#grid)"/>
-    <g transform="rotate(-13 320 165)" stroke-linejoin="round"><path id="track" d="M-20 105H267Q309 104 311 146L310 184Q316 218 357 203L478 80Q510 51 525 90L577 246Q598 299 552 292L300 261Q260 259 227 225L120 140Q111 131 91 132H-21" stroke-width="14" stroke="#f54c35"/>
-    <path d="M-10 104H121" stroke="#fff" stroke-width="14"/><circle cx="120" cy="104" r="13" fill="#fff"/><circle cx="421" cy="138" r="13" fill="#ffdf47"/><circle cx="421" cy="138" r="22" stroke="#ffdf47" stroke-width="1.5"/>
+    <g transform="rotate(-13 320 165)" stroke-linejoin="round"><path id="track" pathLength="1" d="M-20 105H267Q309 104 311 146L310 184Q316 218 357 203L478 80Q510 51 525 90L577 246Q598 299 552 292L300 261Q260 259 227 225L120 140Q111 131 91 132H-21" stroke-width="14" stroke="#f54c35"/>
+    <use class="racing-line" href="#track" stroke="#fff"/>
+    <g class="racer"><circle r="13" fill="#fff"/></g>
+    <g class="racer ahead"><circle r="13" fill="#ffdf47"/><circle r="22" stroke="#ffdf47" stroke-width="1.5"/></g>
     </g><text x="44" y="73" fill="white" font-size="42" font-weight="900" font-style="italic" letter-spacing="-2">F1 Live</text>
     <circle cx="60" cy="280" r="6" fill="#ff5338"/><text x="77" y="286" font-size="15" font-weight="600" letter-spacing="3" fill="white">LAP TIMING</text>`
   },
@@ -42,13 +44,13 @@ const projects = [
     result: "Users can see click counts for their links. Role-based permissions separate everyday link management from the admin dashboard.",
     link: "Smart-Url-Shortener",
     color: "#d4cfbf",
-    art: `<g transform="rotate(-32 320 165)" fill="none" stroke-width="32">
+    art: `<g class="links-illustration"><g transform="rotate(-32 320 165)" fill="none" stroke-width="32">
     <rect x="122" y="104" width="220" height="122" rx="61" stroke="#22211f"/>
     <rect x="298" y="104" width="220" height="122" rx="61" stroke="#ff6630"/>
     <path d="M320 118q44 47 0 94" stroke="#d4cfbf" stroke-width="46"/>
     <path d="M307 110q35 16 35 55t-35 55" stroke="#22211f"/>
     <path d="M329 112q11-8 30-8h49" stroke="#ff6630"/>
-    </g><path d="m490 197 14 22m-53-9 1 26m60-71 24 8M138 102l-12-22m54 10 2-26m-69 69-23-10" stroke="#211f1c" stroke-width="5"/>`
+    </g></g><path class="link-rays" d="m490 197 14 22m-53-9 1 26m60-71 24 8M138 102l-12-22m54 10 2-26m-69 69-23-10" stroke="#211f1c" stroke-width="5"/>`
   },
   {
     title: "Store Management System",
@@ -58,7 +60,7 @@ const projects = [
     process: "I designed the application around three everyday tasks. Store staff can check inventory, create bills and review sales records in a single interface.",
     result: "A responsive layout keeps these tasks accessible across different screen sizes.",
     color: "#443e36",
-    art: `<defs><g id="box"><path d="m0 0 88-45 88 45-88 45Z" fill="#fff5df"/><path d="m0 0 88 45v91L0 91Z" fill="#d2baa0"/><path d="m176 0-88 45v91l88-45Z" fill="#a98f73"/><path d="m40 -20 89 44v43l17-9V15L57-29Z" fill="#ff7142"/><path d="M17 64v18m6-15v18m9-14v18m5-16v18" stroke="#392d23" stroke-width="3"/></g></defs><use href="#box" x="138" y="155"/><use href="#box" x="326" y="155"/><use href="#box" x="232" y="102"/>
+    art: `<defs><g id="box"><path d="m0 0 88-45 88 45-88 45Z" fill="#fff5df"/><path d="m0 0 88 45v91L0 91Z" fill="#d2baa0"/><path d="m176 0-88 45v91l88-45Z" fill="#a98f73"/><path d="m40 -20 89 44v43l17-9V15L57-29Z" fill="#ff7142"/><path d="M17 64v18m6-15v18m9-14v18m5-16v18" stroke="#392d23" stroke-width="3"/></g></defs><use class="stock" href="#box" x="138" y="155"/><use class="stock" href="#box" x="326" y="155"/><use class="stock" href="#box" x="232" y="102"/>
     <path d="M513 75v67M480 108h66" stroke="#ff8a55" stroke-width="14"/>`
   }
 ];
@@ -80,6 +82,9 @@ for (const [index, project] of projects.entries()) {
       <h3>How it works</h3><p>${project.process}</p><br><p>${project.result}</p>
       <h3>${project.link || !index ? 'Technology' : 'Focus'}</h3><p>${project.stack}</p>
       ${project.link ? '<a class="primary" href="https://github.com/Mohamed-Askar7/'+project.link+'" target="_blank" rel="noopener">View on GitHub '+nextIcon+'</a>' : ''}`;
+    const rect = button.getBoundingClientRect();
+    dialog.style.setProperty('--originX', rect.left + rect.width / 2 - innerWidth / 2 + 'px');
+    dialog.style.setProperty('--originY', rect.top + rect.height / 2 - innerHeight / 2 + 'px');
     dialog.showModal();
     dialog.scrollTop = 0;
   });
@@ -110,38 +115,115 @@ header.addEventListener('focusout',e=>{
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const sections = [...document.querySelectorAll('main section')];
 const navLinks = document.querySelectorAll('header nav a,.talk');
+const opening = $('.opening');
+const hero = $('#home');
+const progress = document.createElement('div');
+progress.className = 'progress';
+progress.setAttribute('aria-hidden', 'true');
+header.append(progress);
+
+const clamp = n => Math.max(0, Math.min(1, n));
+function smooth(start, end, value) {
+  const t = clamp((value - start) / (end - start));
+  return t * t * (3 - 2 * t);
+}
+
+// Keep the moving dots on the same SVG curve as the circuit.
+document.querySelectorAll('.racer').forEach(dot => {
+  dot.style.offsetPath = 'path("' + $('#track').getAttribute('d') + '")';
+});
+
+// Measure before applying any transforms. Only translate horizontally so the
+// original vertical anchors remain valid even when scrolling in reverse.
+const slides = [...document.querySelectorAll(
+  '.block .reveal, .certs li, .bio dl div, #contact .wrap > p, #contact .email, #contact .actions'
+)];
+const values = new WeakMap();
+function setNumber(element, key, value) {
+  const rounded = value.toFixed(4);
+  const cache = values.get(element) || {};
+  if (cache[key] === rounded) return;
+  cache[key] = rounded;
+  values.set(element, cache);
+  element.style.setProperty(key, rounded);
+}
+
 let active, frame;
 function update() {
   frame = null;
-  const scroll = window.scrollY;
-  const atEnd = scroll + innerHeight >= document.documentElement.scrollHeight - 4;
-  const here = atEnd ? 'contact' : sections.filter(el=>el.getBoundingClientRect().top < innerHeight*.36).pop()?.id || 'home';
-  if(active !== here) {
-    navLinks.forEach(a => a.hash==='#'+here ? a.setAttribute('aria-current','location') : a.removeAttribute('aria-current'));
-    active=here;
+  const scroll = Math.max(0, window.scrollY);
+  const limit = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+  const desktop = innerWidth > 730;
+  const end = scroll >= limit - 3;
+  const here = end ? 'contact' : sections.filter(el =>
+    el.getBoundingClientRect().top < innerHeight * .36
+  ).pop()?.id || 'home';
+  const n = clamp(scroll / hero.offsetHeight);
+  const motion = !reduced.matches;
+  const rowRects = motion ? slides.map(item => item.getBoundingClientRect()) : [];
+  if (active !== here) {
+    navLinks.forEach(a => a.hash === '#' + here
+      ? a.setAttribute('aria-current','location')
+      : a.removeAttribute('aria-current'));
+    active = here;
   }
-  header.classList.toggle('scrolled',scroll>26);
-  const amount = reduced.matches ? 0 : Math.min(1, Math.max(0,scroll/$('#home').offsetHeight));
-  $('.stage').style.setProperty('--n',amount.toFixed(4));
+  header.classList.toggle('scrolled', scroll > 26);
+  document.body.classList.toggle('motion', !reduced.matches);
+  if (!motion) {
+    setNumber(opening, '--n', 0);
+    return;
+  }
+  progress.style.transform = 'scaleX(' + clamp(scroll / limit) + ')';
+
+  // The centre of the transition belongs to the portrait. The bio takes
+  // over on the other side once the portrait has passed the midpoint.
+  setNumber(opening, '--n', n);
+  setNumber(opening, '--cross', smooth(.16, .81, n));
+  setNumber(opening, '--peak', smooth(.19, .46, n) * (1 - smooth(.5, .74, n)));
+  setNumber(opening, '--leave', desktop ? smooth(.045, .4, n) : smooth(.48, .89, n));
+  setNumber(opening, '--dock', desktop ? smooth(.05, .26, n) : 0);
+  setNumber(opening, '--arrive', desktop ? 1 - smooth(.53, .86, n) : 1 - smooth(.04, .4, n));
+  setNumber(opening, '--bio-text', desktop ? 1 - smooth(.57, .9, n) : 1 - smooth(.08, .45, n));
+
+  setNumber(opening, '--mobile-peak', smooth(.06,.25,n) * (1-smooth(.27,.48,n)));
+  setNumber(opening, '--split', smooth(.035,.24,n));
+  setNumber(opening, '--lift', desktop ? 0 : Math.min(140, scroll * .62));
+  // Retain keyboard access when the pointer targets have moved offstage.
+  hero.classList.toggle('departed', desktop && n >= .4);
+  hero.classList.toggle('undocked', desktop && n >= .26);
+  rowRects.forEach(({top, height},i) => {
+    const el = slides[i];
+    const card = el.classList.contains('work');
+    const distance = Math.min(card ? 360 : 245, innerHeight * (card ? .42 : .30));
+    const enter = 1 - smooth(0, distance, innerHeight - top);
+    // Start the exit when the top part has scrolled past the toolbar.
+    const exit = smooth(0, Math.min(170, height * .75), 65 - top - height * .38);
+    setNumber(el, '--out', end ? 0 : enter);
+    setNumber(el, '--gone', exit);
+    if (card) el.classList.toggle('playing', top < innerHeight - 50 && top > -height);
+  });
 }
-function schedule(){ if(!frame) frame=requestAnimationFrame(update) }
-window.addEventListener('scroll',schedule,{passive:true});
-window.addEventListener('resize',schedule);
-reduced.addEventListener('change',schedule);
+function schedule() { if (!frame) frame = requestAnimationFrame(update); }
+window.addEventListener('scroll', schedule, {passive:true});
+window.addEventListener('resize', schedule);
+window.addEventListener('pageshow', schedule);
+reduced.addEventListener('change', schedule);
+document.fonts.ready.then(schedule);
 update();
-if(!reduced.matches && 'IntersectionObserver' in window){
-  const observer = new IntersectionObserver(entries=>{
-    for(const {target,isIntersecting} of entries){
-      if(isIntersecting){
-        target.classList.remove('pending');
-        observer.unobserve(target);
-      }
-    }
-  },{rootMargin:'0px 0px -3%'});
-  document.body.classList.add('motion');
-  document.querySelectorAll('.reveal, .certs li').forEach(el=>{
-    if(el.getBoundingClientRect().top>innerHeight) el.classList.add('pending');
-    observer.observe(el);
+
+const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
+function tilt(el, event) {
+  if (reduced.matches || !finePointer.matches) return;
+  const rect = el.getBoundingClientRect();
+  const target = el === hero ? opening : el;
+  setNumber(target, '--x', 2 * (event.clientX - rect.left) / rect.width - 1);
+  setNumber(target, '--y', 2 * (event.clientY - rect.top) / rect.height - 1);
+}
+for (const el of [hero, ...list.children]) {
+  el.addEventListener('pointermove', event => tilt(el, event));
+  el.addEventListener('pointerleave', () => {
+    setNumber(el === hero ? opening : el, '--x', 0);
+    setNumber(el === hero ? opening : el, '--y', 0);
   });
 }
 let timeout;
