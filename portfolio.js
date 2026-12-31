@@ -241,3 +241,130 @@ $('.email button').onclick = async () => {
   clearTimeout(timeout);
   timeout = setTimeout(()=>note.textContent='',3500);
 };
+
+// Reveal the original text without changing wrapping, selection or accessible names.
+(() => {
+ if (!window.Highlight || !window.CSS?.highlights || reduced.matches) return;
+ const untyped=new Highlight();
+ CSS.highlights.set('untyped',untyped);
+ const first=$('h1 .name-line'), second=$('h1 .name-line+.name-line');
+ const jobs=[];
+ function type(el,duration,offset,group='home'){
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   const chars=[], rhythm=[.97,.81,1.16,.89,1.05,.74,1.12,1.08];
+   let node, sum=0;
+   while(node=walker.nextNode()){
+     for(let i=0;i<node.length;i++){
+       const letter=node.data[i];
+       sum+=/[,!]/.test(letter)?2.1:letter===' '?1.25:rhythm[chars.length%rhythm.length];
+       chars.push({node,i,letter,at:sum});
+     }
+   }
+   const pen=document.createElement('i');
+   pen.className='caret';pen.setAttribute('aria-hidden','true');
+   el.classList.add('printing');
+   const tail=new Range(), glyph=new Range();
+   const last=chars.at(-1);
+   tail.setEnd(last.node,last.i+1);
+   const mark=el===second;
+   let line,prev=-1,lastWord,edges;
+   if(el.tagName==='H2'){
+     const firstLetter=chars[el.textContent.lastIndexOf(' ')+1];
+     lastWord=new Range();
+     lastWord.setStart(firstLetter.node,firstLetter.i);
+     lastWord.setEnd(last.node,last.i);
+     el.insertAdjacentHTML('beforeend','<svg class="flourish" aria-hidden="true" viewBox="0 0 180 17" preserveAspectRatio="none"><path pathLength="1" d="M2 12Q79 -1 177 5Q126 6 93 14"/></svg>');
+     line=el.querySelector('.flourish');
+   }
+   function measure(){
+     const area=el.getBoundingClientRect();
+     if(mark){
+       edges=chars.map(c=>{
+         glyph.setStart(c.node,c.i);glyph.setEnd(c.node,c.i+1);
+         return glyph.getBoundingClientRect().right-area.left;
+       });
+       edges.unshift(0);
+     }
+     if(line){
+       const box=lastWord.getBoundingClientRect();
+       line.style.left=(box.left-area.left)+'px';
+       line.style.width=box.width+'px';
+       line.style.top=(area.height-.052*parseFloat(getComputedStyle(el).fontSize))+'px';
+     }
+   }
+   function draw(ms,force){
+     if(force || prev===-1)measure();
+     const f=clamp(ms/duration);
+     let n=0;
+     while(n<chars.length && chars[n].at<=f*sum+.0001)n++;
+     const active=ms>=0 && n<chars.length;
+     if(line)line.firstChild.style.strokeDashoffset=1-smooth(duration-40,duration+355,ms);
+     if(!force && prev===n && active===pen.isConnected && !(active&&mark))return;
+     prev=n;
+     if(n===chars.length){
+       untyped.delete(tail);pen.remove();
+       if(mark)el.style.setProperty('--cut','0%');
+       return;
+     }
+     const c=chars[n];
+     tail.setStart(c.node,c.i);untyped.add(tail);
+     if(!active){
+       if(mark)el.style.setProperty('--cut','100%');
+       pen.remove();return;
+     }
+     if(!pen.isConnected)el.append(pen);
+     if(mark){
+       // The leading edge anticipates the next character, like an angled marker.
+       const from=chars[n-1]?.at||0, u=smooth(from,c.at,f*sum);
+       const em=parseFloat(getComputedStyle(el).fontSize);
+       const x=(edges[n]+(edges[n+1]-edges[n])*u);
+       const length=el.offsetWidth+.223*em;
+       el.style.setProperty('--cut',Math.max(0,length-x-(.1+.13*f)*em)+'px');
+       pen.style.transform='translate('+ (x+.11*em*f)+'px,.017em)';
+     }else{
+       glyph.setStart(c.node,c.i);glyph.setEnd(c.node,c.i+1);
+       const r=glyph.getBoundingClientRect(), area=el.getBoundingClientRect();
+       pen.style.transform='translate('+(r.left-area.left+1)+'px,'+((r.top+r.bottom)*.5-area.top-pen.offsetHeight/2)+'px)';
+     }
+   }
+   jobs.push({draw,el,group,offset,end:duration+(line?370:0)});
+ }
+ type($('.intro'),390,40);
+ type(first,695,485);
+ type(second,755,1250);
+ type($('.role'),720,2080);
+ type($('.headline p'),1160,2840);
+ for(const el of document.querySelectorAll('main h2')){
+   type(el,Math.min(855,el.textContent.length*54),0,el);
+ }
+ type($('.bio p'),1940,880,$('.bio h2'));
+ let start=0,raf,dirty=true;
+ const starts=new Map();
+ function paint(now){
+   let more=false;
+   for(const job of jobs){
+     const group=job.group;
+     if(group!=='home'&&!starts.has(group)){
+       const box=group.getBoundingClientRect();
+       if(box.top<innerHeight*.84 && (group!==$('.bio h2')||scrollY>hero.offsetHeight*(innerWidth>730?.73:.32))){
+         starts.set(group,now);
+       }
+     }
+     const origin=group==='home'?start:starts.get(group);
+     const age=reduced.matches?1e6:origin===undefined?-1:now-origin-job.offset;
+     job.draw(age,dirty);
+     if(origin!==undefined && age<job.end)more=true;
+   }
+   dirty=false;
+   return more;
+ }
+ function tick(now){raf=0;if(paint(now))wake()}
+ function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+ function refresh(){dirty=true;wake()}
+ function restart(){start=performance.now();dirty=true;paint(start);wake()}
+ window.addEventListener('resize',refresh);
+ window.addEventListener('scroll',wake,{passive:true});
+ document.fonts.ready.then(refresh);
+ reduced.addEventListener('change',refresh);
+ restart();
+})();
